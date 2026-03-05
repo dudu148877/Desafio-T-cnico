@@ -9,12 +9,13 @@ export const getMessages = async (req: Request, res: Response) => {
   res.json(messages);
 };
 
+
 export const postMessage = async (req: Request, res: Response) => {
   const repo = getRepository(Message);
-    const userMsg = repo.create({ sender: "user", content: req.body.content });
+  const userMsg = repo.create({ sender: "user", content: req.body.content });
   await repo.save(userMsg);
 
-  const { botReply, summary, department } = agentService(userMsg.content);
+  const { botReply, summary, department } = await agentService(userMsg.content);
   const botMsg = repo.create({
     sender: "bot",
     content: botReply,
